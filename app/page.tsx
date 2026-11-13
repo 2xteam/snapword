@@ -39,7 +39,7 @@ export default function LandingPage() {
               <>
                 찍으면,
                 <br />
-                <span style={{ color: "#ead58c" }}>단어장이 됩니다.</span>
+                <span style={{ color: "#feda75" }}>단어장이 됩니다.</span>
               </>
             }
             lead="교재나 화면을 사진 한 장으로 찍으면 단어와 뜻을 뽑아 나만의 단어장으로 만듭니다. 옮겨 적는 시간을 없앴습니다."

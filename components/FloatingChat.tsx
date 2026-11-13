@@ -913,7 +913,7 @@ const fabStyle: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   animation: "fab-spin 6s linear infinite",
-  filter: "drop-shadow(0 4px 14px rgba(6,34,40,.28))",
+  filter: "drop-shadow(0 4px 14px rgba(40,20,70,.28))",
 };
 
 const panelStyle: CSSProperties = {
@@ -931,7 +931,7 @@ const panelStyle: CSSProperties = {
   flexDirection: "column",
   // 결쩜사는 순수 검정을 쓰지 않는다. 그림자에도 청록을 섞는다
   border: "1px solid var(--border)",
-  boxShadow: "0 1px 2px rgba(6,34,40,.06), 0 18px 50px rgba(6,34,40,.18)",
+  boxShadow: "0 1px 2px rgba(40,20,70,.06), 0 18px 50px rgba(40,20,70,.18)",
   overflow: "hidden",
 };
 
