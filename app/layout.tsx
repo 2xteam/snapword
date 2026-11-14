@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: "SnapWord",
   description: "OpenAI로 교재·텍스트에서 단어를 추출·정리하는 SnapWord",
   icons: {
-    icon: "/favicon.png",
-    apple: "/icon.png",
+    icon: "/favicon-v2.png",
+    apple: "/icon-v2.png",
   },
   manifest: "/manifest.webmanifest",
   other: {
