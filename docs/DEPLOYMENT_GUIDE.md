@@ -95,7 +95,7 @@ mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/<dbname>?retryWri
 3. `sk-proj-...` 형태의 키를 안전하게 보관
 4. **Billing**에서 결제 수단 등록 및 크레딧 충전
 
-> 기본 모델은 `gpt-4o-mini`이며 `OPENAI_MODEL`로 변경할 수 있다.
+> 기본 모델은 `gpt-5.6-luna`이며 `OPENAI_MODEL`로 변경할 수 있다.
 
 ---
 
@@ -116,8 +116,8 @@ npm install
 ```env
 MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/vocab?retryWrites=true&w=majority
 OPENAI_API_KEY=sk-proj-xxxxxxxxxxxx
-# 선택: 기본은 gpt-4o-mini
-# OPENAI_MODEL=gpt-4o-mini
+# 선택: 기본은 gpt-5.6-luna
+# OPENAI_MODEL=gpt-5.6-luna
 
 # 메일 발송 (PIN 찾기·문의)
 SMTP_HOST=smtp.gmail.com
@@ -164,7 +164,7 @@ npm run start
 |------|------|------|
 | `MONGO_URI` | O | MongoDB 연결 문자열 |
 | `OPENAI_API_KEY` | O | OpenAI API 키 |
-| `OPENAI_MODEL` | X | 기본 `gpt-4o-mini` |
+| `OPENAI_MODEL` | X | 기본 `gpt-5.6-luna` |
 | `NEXT_PUBLIC_COOKIE_DOMAIN` | O | `.myjane.co.kr` (SnapNote와 세션 쿠키 공유) |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` | O | 메일 발송 |
 | `SMTP_FROM` | X | 미설정 시 `SMTP_USER` 사용 |

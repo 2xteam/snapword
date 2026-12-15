@@ -49,7 +49,7 @@
    ```
    MONGO_URI
    OPENAI_API_KEY
-   OPENAI_MODEL                  # 선택, 기본 gpt-4o-mini
+   OPENAI_MODEL                  # 선택, 기본 gpt-5.6-luna
    NEXT_PUBLIC_COOKIE_DOMAIN     # .myjane.co.kr
    SMTP_HOST SMTP_PORT SMTP_SECURE SMTP_USER SMTP_PASS SMTP_FROM
    ```

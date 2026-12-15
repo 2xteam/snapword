@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { chatReasoning } from "@/lib/openaiParams";
 import { buildChatRagContext } from "@/lib/chatRagDocuments";
 import { ASK_USER_POLICY } from "@/lib/askUserTool";
 import { createOpenAiResponse, type ResponsesCreateUsage } from "@/lib/openAiConversations";
@@ -118,7 +119,7 @@ export async function runChatTurn(params: {
   /** 대화방의 학습 언어 → ChatThread.language */
   language?: StudyLanguage;
 }): Promise<ChatTurnResult> {
-  const model = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+  const model = process.env.OPENAI_MODEL ?? "gpt-5.6-luna";
   const instructions = mergeInstructionsWithRag(
     params.userText,
     params.language ?? DEFAULT_STUDY_LANGUAGE,
@@ -145,7 +146,7 @@ export async function generateChatSubjectLine(
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return null;
 
-  const model = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+  const model = process.env.OPENAI_MODEL ?? "gpt-5.6-luna";
   const client = new OpenAI({ apiKey });
   const trimmed = userMessage.trim().slice(0, 600);
   if (!trimmed) return null;
@@ -154,6 +155,7 @@ export async function generateChatSubjectLine(
     const completion = await client.chat.completions.create({
       model,
       temperature: 0.25,
+      ...chatReasoning(model),
       response_format: { type: "json_object" },
       messages: [
         {

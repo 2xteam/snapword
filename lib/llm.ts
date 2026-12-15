@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { chatReasoning } from "@/lib/openaiParams";
 import type { ChatCompletion, ChatCompletionMessageParam } from "openai/resources/chat/completions";
 import { logOpenAiChatCompletion } from "@/lib/openaiRequestLog";
 import { mergeExtraInstructionsForModel } from "@/lib/openaiInstructions";
@@ -135,7 +136,7 @@ export async function vocabularyFromPlainText(
     throw new Error("OPENAI_API_KEY 환경 변수가 설정되지 않았습니다.");
   }
 
-  const modelFallback = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+  const modelFallback = process.env.OPENAI_MODEL ?? "gpt-5.6-luna";
   const temperature = 0.2;
   const client = new OpenAI({ apiKey });
   const t0 = Date.now();
@@ -145,6 +146,7 @@ export async function vocabularyFromPlainText(
     completion = await client.chat.completions.create({
       model: modelFallback,
       temperature,
+      ...chatReasoning(modelFallback),
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: buildSystemPrompt(options?.extraInstructions, options?.language) },
@@ -228,7 +230,7 @@ function hanjaVisionModel(): string {
   return (
     process.env.OPENAI_VISION_MODEL_HANJA?.trim() ||
     process.env.OPENAI_VISION_MODEL?.trim() ||
-    "gpt-4o"
+    "gpt-6-luna"
   );
 }
 
@@ -291,7 +293,7 @@ export async function vocabularyFromImageBuffer(
     ? hanjaVisionModel()
     : process.env.OPENAI_VISION_MODEL?.trim() ||
       process.env.OPENAI_MODEL?.trim() ||
-      "gpt-4o-mini";
+      "gpt-5.6-luna";
 
   const detail =
     process.env.OPENAI_IMAGE_DETAIL === "low" ? ("low" as const) : ("high" as const);
@@ -331,9 +333,10 @@ export async function vocabularyFromImageBuffer(
       completion = await client.chat.completions.create({
         model: modelFallback,
         temperature,
+        ...chatReasoning(modelFallback),
         response_format: { type: "json_object" },
         // 67칸 표도 한 번에 담기게 넉넉히 — 잘리면 JSON 이 깨진다
-        ...(hanja ? { max_tokens: 8000 } : {}),
+        ...(hanja ? { max_completion_tokens: 8000 } : {}),
         messages,
       });
     } catch (err) {
